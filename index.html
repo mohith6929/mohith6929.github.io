@@ -168,7 +168,7 @@
     .ach-rank { font-family: var(--serif); font-size: 1.4rem; color: var(--accent); min-width: 60px; font-style: italic; }
 
     /* ── PROJECTS ── */
-    .project-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.1rem; }
+    .project-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(420px, 100%), 1fr)); gap: 1.1rem; }
     .card {
       background: var(--card); border: 1px solid var(--border);
       border-radius: 8px; padding: 1.3rem 1.4rem;
@@ -194,6 +194,7 @@
     .card p { font-size: 1rem; margin: 0 0 0.6rem; }
     .card ul { padding-left: 1.1rem; }
     .card ul li { font-size: 0.98rem; color: var(--muted); margin-bottom: 0.25rem; }
+    .card ul li code { font-size: 0.88em; color: var(--text); }
     .card-gh {
       display: inline-flex; align-items: center; gap: 0.3rem;
       margin-top: 0.7rem; font-size: 0.88rem; font-weight: 500;
@@ -281,6 +282,7 @@
   <a class="nav-name" href="#about">Mohith Chowdary</a>
   <div class="nav-links">
     <a href="#education">Education</a>
+    <a href="#experience">Experience</a>
     <a href="#projects">Projects</a>
     <a href="#skills">Skills</a>
     <a href="#responsibility">Activities</a>
@@ -292,6 +294,7 @@
 
 <div class="mobile-menu" id="mobileMenu">
   <a href="#education" class="menu-link">Education</a>
+  <a href="#experience" class="menu-link">Experience</a>
   <a href="#projects" class="menu-link">Projects</a>
   <a href="#skills" class="menu-link">Skills</a>
   <a href="#responsibility" class="menu-link">Activities</a>
@@ -318,12 +321,13 @@
         <h1>Thalacheeru<br>Mohith Chowdary</h1>
         <p class="subtitle">
           <strong>B.Tech student in Electronics &amp; Communication Engineering</strong> at
-          <strong>IIT Bhubaneswar</strong> (CGPA: 8.36). Passionate about
-          <strong>VLSI &amp; digital design</strong> — from RTL coding in Verilog to FPGA deployment.
-          I enjoy building hardware that works end-to-end, with a growing interest in physical design flows.
+          <strong>IIT Bhubaneswar</strong> (CGPA: 8.35). Focused on
+          <strong>VLSI &amp; digital design</strong> — spanning Verilog RTL design, FPGA prototyping,
+          ASAP 7nm physical design flows, HSPICE characterization, and ML-driven timing analysis.
         </p>
         <div class="hero-links">
           <a href="https://mail.google.com/mail/?view=cm&to=mohithchowdary6929@gmail.com" class="btn btn-outline" target="_blank">✉ Email Me</a>
+          <a href="tel:+919959336929" class="btn btn-outline">+91-9959336929</a>
           <a href="https://www.linkedin.com/in/mohith-chowdary-053256307/" class="btn btn-outline" target="_blank">LinkedIn</a>
           <a href="https://github.com/mohith6929" class="btn btn-outline" target="_blank">GitHub</a>
           <a href="Mohith_Chowdary.pdf" class="btn btn-outline" target="_blank" download="Mohith_Chowdary_Resume.pdf">
@@ -348,7 +352,7 @@
       <div class="edu-detail">
         <h3>B.Tech — Electronics &amp; Communication Engineering</h3>
         <p>Indian Institute of Technology Bhubaneswar</p>
-        <span class="edu-badge">CGPA: 8.36</span>
+        <span class="edu-badge">CGPA: 8.35</span>
       </div>
     </div>
     <div class="edu-item">
@@ -361,10 +365,37 @@
     </div>
   </section>
 
+  <!-- RESEARCH EXPERIENCE -->
+  <section id="experience" class="fade-in">
+    <h2>Research Experience</h2>
+    <div class="resp-item">
+      <div class="resp-header">
+        <h3>Research Intern — Pass-Transistor RO (I<sub>on</sub> Characterization)</h3>
+        <span class="resp-period">June 2026 – Aug. 2026</span>
+      </div>
+      <p><em>Indian Institute of Technology Bhubaneswar &nbsp;·&nbsp; Synopsys HSPICE, ASAP 7nm FinFET PDK</em></p>
+      <ul>
+        <li>Isolated single NMOS and PMOS drive currents (I<sub>on</sub>) across SS, TT, and FF corners in the ASAP 7nm FinFET PDK using a 7-stage in-line pass-transistor (M<sub>pass</sub>) ring oscillator via differential delay subtraction (ΔT &prop; 1/I<sub>on</sub>).</li>
+        <li>Verified close I<sub>on</sub> tracking (0.672–1.370&times; NMOS, 0.725–1.343&times; PMOS) where conventional CMOS ROs understate variation; conducted corner sweeps, Monte Carlo analysis, and gate-boosting techniques.</li>
+      </ul>
+    </div>
+  </section>
+
   <!-- PROJECTS -->
   <section id="projects" class="fade-in">
     <h2>Projects</h2>
     <div class="project-grid">
+
+      <div class="card">
+        <span class="card-tag">VLSI · PD · ML-STA (BTP)</span>
+        <h3>RTL-to-Signoff PD Flow &amp; ML Timing Prediction</h3>
+        <p><em>Cadence Genus, Innovus, Synopsys PrimeTime, Tcl, Python</em></p>
+        <ul>
+          <li>Executed automated RTL-to-GDSII flows across 3 Verilog benchmarks (<code>gng</code>, <code>picorv32</code>, <code>aes_cipher_top</code>) in the ASAP 7nm FinFET PDK.</li>
+          <li>Built a PrimeTime Tcl extractor capturing 56 path features (clock/CRPR, logic depth, V<sub>t</sub> mix, drive strengths, RC parasitics, setup/hold slack) across 1.21M+ paths (33 corner CSVs) for XGBoost modeling.</li>
+          <li>Reduced dynamic IR drop from 344 mV to ~59 mV on a 1.2 V rail via power-bump optimization in Cadence Innovus and analyzed setup/hold slack on latch-based designs.</li>
+        </ul>
+      </div>
 
       <div class="card">
         <span class="card-tag">VLSI · FPGA</span>
@@ -389,7 +420,7 @@
         <ul>
           <li>Designed a hardware unit supporting bfloat-16 addition and subtraction.</li>
           <li>Implemented exponent alignment, mantissa normalization, and rounding logic.</li>
-          <li>Verified via VHDL testbench simulation and FPGA deployment on Basys3.</li>
+          <li>Verified via testbench simulation and FPGA deployment on Basys3.</li>
         </ul>
         <a href="https://github.com/mohith6929/addition-and-subtraction-of-bfloat-16" class="card-gh" target="_blank">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
@@ -399,8 +430,8 @@
 
       <div class="card">
         <span class="card-tag">Embedded · IoT</span>
-        <h3>Arduino-Based Gas Detection System</h3>
-        <p><em>Arduino, ESP8266, Blynk IoT</em></p>
+        <h3>Sensor-Based LPG Leak Detection and Alert System</h3>
+        <p><em>Arduino, ESP8266, MQ-5, Blynk IoT</em></p>
         <ul>
           <li>Built a gas monitoring system using MQ-5 sensor for LPG/CH₄ detection.</li>
           <li>Integrated ESP8266 with Blynk IoT for real-time mobile alerts.</li>
@@ -422,6 +453,7 @@
       <div class="tags">
         <span class="tag">C</span><span class="tag">C++</span>
         <span class="tag">Python</span><span class="tag">Verilog</span>
+        <span class="tag">Tcl</span>
       </div>
     </div>
     <div class="skills-block">
@@ -429,7 +461,7 @@
       <div class="tags">
         <span class="tag">Vivado</span><span class="tag">Cadence Virtuoso</span>
         <span class="tag">Genus</span><span class="tag">Innovus</span>
-        <span class="tag">PrimeTime</span>
+        <span class="tag">PrimeTime</span><span class="tag">HSPICE</span>
         <span class="tag">MATLAB</span><span class="tag">LTspice</span>
         <span class="tag">Git</span><span class="tag">VS Code</span>
         <span class="tag">Linux (Ubuntu)</span>
@@ -438,10 +470,11 @@
     <div class="skills-block">
       <h3>Hardware &amp; Concepts</h3>
       <div class="tags">
-        <span class="tag">FPGA Design</span><span class="tag">Digital Design</span>
-        <span class="tag">RISC-V Architecture</span><span class="tag">RTL Design</span>
-        <span class="tag">Static Timing Analysis</span><span class="tag">UART</span>
-        <span class="tag">8085 / 8051</span>
+        <span class="tag">RTL-to-GDSII</span><span class="tag">Static Timing Analysis</span>
+        <span class="tag">OCV / CPPR</span><span class="tag">FPGA Design</span>
+        <span class="tag">Digital Design</span><span class="tag">RISC-V Architecture</span>
+        <span class="tag">RTL Design</span><span class="tag">UART</span>
+        <span class="tag">8085 / 8051</span><span class="tag">XGBoost</span>
       </div>
     </div>
   </section>
@@ -453,7 +486,7 @@
     <div class="resp-item">
       <div class="resp-header">
         <h3>Assistant Co-ordinator — Counselling Service Team</h3>
-        <span class="resp-period">Apr 2025 – Present</span>
+        <span class="resp-period">Apr 2025 – Apr 2026</span>
       </div>
       <ul>
         <li>Organizing and planning events under the Counselling Service Team, IIT Bhubaneswar.</li>
@@ -497,6 +530,7 @@
 
 <footer>
   <p>© 2026 Thalacheeru Mohith Chowdary &nbsp;·&nbsp;
+    <a href="tel:+919959336929">+91-9959336929</a> &nbsp;·&nbsp;
     <a href="mailto:mohithchowdary6929@gmail.com">mohithchowdary6929@gmail.com</a> &nbsp;·&nbsp;
     IIT Bhubaneswar
   </p>
@@ -525,24 +559,26 @@
 
   // Photo upload on click (for convenience)
   const heroPhoto = document.getElementById('heroPhoto');
-  heroPhoto.style.cursor = 'pointer';
-  heroPhoto.title = 'Click to upload your photo';
-  heroPhoto.addEventListener('click', () => {
-    const input = document.createElement('input');
-    input.type = 'file'; input.accept = 'image/*';
-    input.onchange = e => {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = ev => {
-        heroPhoto.innerHTML = `<img src="${ev.target.result}" alt="Mohith Chowdary" />`;
-        const label = document.querySelector('.hero-photo-label');
-        if (label) label.style.display = 'none';
+  if (heroPhoto) {
+    heroPhoto.style.cursor = 'pointer';
+    heroPhoto.title = 'Click to upload your photo';
+    heroPhoto.addEventListener('click', () => {
+      const input = document.createElement('input');
+      input.type = 'file'; input.accept = 'image/*';
+      input.onchange = e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          heroPhoto.innerHTML = `<img src="${ev.target.result}" alt="Mohith Chowdary" />`;
+          const label = document.querySelector('.hero-photo-label');
+          if (label) label.style.display = 'none';
+        };
+        reader.readAsDataURL(file);
       };
-      reader.readAsDataURL(file);
-    };
-    input.click();
-  });
+      input.click();
+    });
+  }
 </script>
 
 </body>
